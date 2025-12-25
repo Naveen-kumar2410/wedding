@@ -363,7 +363,7 @@ function Home() {
             style={styles.enterButton}
             onClick={handleEnterExperience}
           >
-            Save The Date 💍
+            Save The Date 🖤
           </button>
         </div>
       </div>

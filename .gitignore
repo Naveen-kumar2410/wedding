@@ -22,3 +22,16 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# coverage reports
+/coverage
+
+# MacOS
+*.DS_Store
+
+# Windows
+Thumbs.db
+
+# Optional: lock files (if you prefer)
+# package-lock.json
+# yarn.lock

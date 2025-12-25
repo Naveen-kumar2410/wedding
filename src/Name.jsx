@@ -2,8 +2,17 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 function Invitation() {
+  // Check sessionStorage to see if invitation was already opened
+  const getInitialRevealState = () => {
+    try {
+      return sessionStorage.getItem('invitationOpened') === 'true';
+    } catch (e) {
+      return false;
+    }
+  };
+
   const [showModal, setShowModal] = useState(false);
-  const [namesRevealed, setNamesRevealed] = useState(false);
+  const [namesRevealed, setNamesRevealed] = useState(getInitialRevealState());
   const [hearts, setHearts] = useState([]);
   const [modalAnimating, setModalAnimating] = useState(false);
   const navigate = useNavigate();
@@ -12,7 +21,7 @@ function Invitation() {
     // Generate floating hearts - fewer on mobile
     const isMobile = window.innerWidth <= 768;
     const heartCount = isMobile ? 300 : 500; // Less frequent on mobile for better visibility
-    
+
     const interval = setInterval(() => {
       setHearts(prev => [...prev, {
         id: Date.now() + Math.random(),
@@ -38,12 +47,18 @@ function Invitation() {
   const handleRevealClick = () => {
     setShowModal(true);
     setModalAnimating(true);
-    
+
     // Auto-close modal and reveal names after animation
     setTimeout(() => {
       setShowModal(false);
       setNamesRevealed(true);
       setModalAnimating(false);
+      // Store in sessionStorage so it persists during the session
+      try {
+        sessionStorage.setItem('invitationOpened', 'true');
+      } catch (e) {
+        console.log('SessionStorage not available');
+      }
     }, 6000);
   };
 
@@ -702,10 +717,10 @@ function Invitation() {
 
         <div style={styles.invitationCard} className="invitation-card">
           {/* Corner Ornaments */}
-          <div className="ornament ornament-tl" style={{...styles.ornament, ...styles.ornamentTL}}>❋</div>
-          <div className="ornament ornament-tr" style={{...styles.ornament, ...styles.ornamentTR}}>❋</div>
-          <div className="ornament ornament-bl" style={{...styles.ornament, ...styles.ornamentBL}}>❋</div>
-          <div className="ornament ornament-br" style={{...styles.ornament, ...styles.ornamentBR}}>❋</div>
+          <div className="ornament ornament-tl" style={{ ...styles.ornament, ...styles.ornamentTL }}>❋</div>
+          <div className="ornament ornament-tr" style={{ ...styles.ornament, ...styles.ornamentTR }}>❋</div>
+          <div className="ornament ornament-bl" style={{ ...styles.ornament, ...styles.ornamentBL }}>❋</div>
+          <div className="ornament ornament-br" style={{ ...styles.ornament, ...styles.ornamentBR }}>❋</div>
 
           <h1 className="title" style={styles.title}>
             Wedding Invitation
@@ -725,11 +740,43 @@ function Invitation() {
                 Open Invitation
               </button>
             ) : (
+
               <div style={styles.namesContainer}>
-                <span className="couple-name" style={styles.coupleName}>Selvam</span>
-                <span className="ampersand" style={styles.ampersand}>&</span>
-                <span className="couple-name" style={styles.coupleName}>Bhuvaneshwari</span>
+                <span className="couple-name" style={styles.coupleName}>
+                  <span
+                    
+                    style={{
+                      cursor: "pointer",
+                      color: "#0f0d0eff",
+                      fontWeight: "bold"
+                    }}
+                    title="Go to Password page"
+                  >
+                    S
+                  </span>
+                  elvam
+                </span>
+
+                <span className="ampersand" style={styles.ampersand}>
+                  &
+                </span>
+
+                <span className="couple-name" style={styles.coupleName}>
+                  <span
+                    onClick={() => navigate("/password")}
+                    style={{
+                      cursor: "pointer",
+                      color: "#0f0f0fff",
+                      fontWeight: "bold"
+                    }}
+                    title="Go to Password page"
+                  >
+                    B
+                  </span>
+                  huvaneshwari
+                </span>
               </div>
+
             )}
           </div>
 
@@ -744,25 +791,25 @@ function Invitation() {
 
           <div style={styles.details}>
             <div className="date-box" style={styles.dateBox}>
-              [22nd february 2024]
+              02nd February 2027
             </div>
 
             <p className="detail-text" style={styles.detailText}>
-              <strong>Venue:</strong> [Venue Name & Location]
+              <strong>Venue:</strong> [A&B, Maadur,kallakurichi]
             </p>
             <p className="detail-text" style={styles.detailText}>
-              <strong>Time:</strong> [Ceremony Time]
+              <strong>Time:</strong> [4:30 AM onwards]
             </p>
           </div>
 
           {/* Red Heart at Bottom Center - Inside Card */}
-          <div 
+          <div
             className="bottom-heart"
             style={styles.bottomHeart}
             onClick={handleHeartClick}
             title="Click to view our love story"
           >
-            ❤️
+            🖤
           </div>
         </div>
       </div>
@@ -773,10 +820,10 @@ function Invitation() {
           <div className="modal-envelope" style={styles.modalEnvelope}>
             {/* Envelope Flap */}
             <div className="envelope-flap" style={styles.envelopeFlap} />
-            
+
             {/* Envelope Body */}
             <div className="envelope-body" style={styles.envelopeBody} />
-            
+
             {/* Letter Inside */}
             <div className="letter-paper" style={styles.letterPaper}>
               <div style={styles.letterContent}>
